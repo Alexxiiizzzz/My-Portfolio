@@ -1,0 +1,7 @@
+I am currently open to new opportunities. Feel free to reach out to me via email or connect with me on social media.
+
+const aboutText3 = "Degree: Bachelor";
+            const aboutText4 = "Course: Information Technology"; 
+            const aboutText5 = "Graduated with a GPA of 1.55 and received school awards for excellence in academics and leadership, Top Student at PUNP and President Lister for 3 consecutive years in STI. President of the League of Innovation Student of Technology (LIST) Organization, where I led initiatives to promote technology and innovation among students.";
+            const aboutText6 = "I am a lifelong learner, always eager to explore new technologies and refine my skills to stay at the forefront of the industry.";
+            

@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Your custom styles */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #f7f4fe; 
+  color: #5b2333; 
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Rest of your custom CSS... */

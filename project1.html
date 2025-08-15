@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELI HRIS - Project Details</title>
+    <!-- Local Tailwind CSS -->
+    <link href="output.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles that can't be done with Tailwind */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom cursor canvas */
+        #cursor-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        /* Custom border color class */
+        .border-5b2333 {
+            border-color: #5b2333;
+        }
+    </style>
+</head>
+<body class="bg-[#f7f4fe] text-[#5b2333] font-sans overflow-x-hidden">
+
+    <!-- Canvas for the animated smokey cursor -->
+    <canvas id="cursor-canvas"></canvas>
+    
+    <!-- Vertical Sidebar Navigation -->
+    <aside class="fixed top-0 left-0 w-[100px] h-screen flex flex-col items-center justify-center p-8 z-20 bg-transparent">
+        <nav class="flex flex-col items-center">
+            <a href="alexis.html" class="flex justify-center items-center w-[50px] h-[50px] bg-[#f7f4fe] text-[#5b2333] rounded-full mb-6 transition-all hover:bg-[rgba(91,35,51,0.2)] hover:text-[#5b2333]" title="Home">
+                <i class="fas fa-home text-2xl"></i>
+            </a>
+            <a href="projects.html" class="flex justify-center items-center w-[50px] h-[50px] bg-[#f7f4fe] text-[#5b2333] rounded-full transition-all hover:bg-[rgba(91,35,51,0.2)] hover:text-[#5b2333]" title="Projects">
+                <i class="fas fa-code text-2xl"></i>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="ml-[100px]">
+        <div class="max-w-7xl mx-auto p-8 lg:p-12">
+            <!-- Breadcrumbs -->
+            <nav class="text-gray-500 mb-8">
+                <a href="alexis.html" class="hover:underline">Home</a> / <span class="font-semibold">Portfolio Details</span>
+            </nav>
+
+            <!-- Project Title -->
+            <h1 class="text-4xl md:text-6xl font-bold mb-12">ELI HRIS</h1>
+
+            <!-- Project Media Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Main Project Image -->
+                <div class="p-4 bg-white rounded-lg shadow-xl">
+                    <img src="file:///C:/Users/User/resume-ni-co-main/assets/img/portfolio/web1.svg" alt="ELI HRIS Application" class="w-full rounded-md object-cover">
+                </div>
+                <!-- Project Video -->
+                <div class="p-4 bg-white rounded-lg shadow-xl">
+                    <video controls class="w-full rounded-md">
+                        <source src="file:///C:/Users/User/resume-ni-co-main/assets/video/hris.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+            <!-- Project Details Sections -->
+            <div class="space-y-16">
+                <!-- Project Overview -->
+                <section class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">Project Overview</h2>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        The HR Information System is a comprehensive web-based platform designed to manage employee records, attendance, payroll, government contributions, leave requests, and official business workflows for organizations. The system features robust access control, real-time data analytics, automated notifications, and seamless integration with government compliance forms.
+                    </p>
+                </section>
+    
+                <!-- Key Technologies -->
+                <section class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">Key Technologies</h2>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">PHP</span>
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">MySQL</span>
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">JavaScript</span>
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">HTML/CSS</span>
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">Bootstrap</span>
+                    </div>
+                </section>
+    
+                <!-- My Contributions -->
+                <section class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">My Contributions</h2>
+                    <ul class="list-disc list-inside text-lg text-gray-700 leading-relaxed space-y-2">
+                        <li>Performed system maintenance and optimization, resolving complex bugs</li>
+                        <li>Developed AJAX solutions to optimize data loading</li>
+                        <li>Created PHP data models for database schema updates</li>
+                        <li>Implemented automated notifications for workflows</li>
+                    </ul>
+                </section>
+    
+                <!-- Sample Features -->
+                <section class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">Sample Features</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Admin Dashboard</h3>
+                            <p class="text-gray-700">Developed and maintained the admin dashboard with real-time HR metrics.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">HR administrators</h3>
+                            <p class="text-gray-700">System for HR to broadcast important updates to employees.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* --- Animated Smokey Cursor Logic --- */
+            const cursorCanvas = document.getElementById('cursor-canvas');
+            const cursorCtx = cursorCanvas.getContext('2d');
+            const particles = [];
+
+            function resizeCanvas() {
+                cursorCanvas.width = window.innerWidth;
+                cursorCanvas.height = window.innerHeight;
+            }
+            
+            class Particle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 5 + 2;
+                    this.opacity = 1;
+                    this.life = 1;
+                    this.velocity = {
+                        x: (Math.random() - 0.5) * 1.5,
+                        y: Math.random() * -1 - 0.5
+                    };
+                }
+
+                update() {
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.opacity -= 0.02;
+                    this.life -= 0.02;
+                }
+
+                draw() {
+                    cursorCtx.fillStyle = `rgba(91, 35, 51, ${this.opacity})`;
+                    cursorCtx.beginPath();
+                    cursorCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    cursorCtx.fill();
+                }
+            }
+
+            function animateCursor() {
+                cursorCtx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
+                
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const particle = particles[i];
+                    particle.update();
+                    particle.draw();
+                    if (particle.life <= 0) {
+                        particles.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(animateCursor);
+            }
+
+            document.body.addEventListener('mousemove', (e) => {
+                for (let i = 0; i < 2; i++) {
+                    particles.push(new Particle(e.clientX, e.clientY));
+                }
+            });
+
+            // Initialize
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animateCursor();
+        });
+    </script>
+</body>
+</html>

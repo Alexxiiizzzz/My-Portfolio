@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexis Portfolio</title>
+    <link href="output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f7f4fe; 
+            color: #5b2333; 
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .sidebar {
+            width: 100px;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            height: 100vh; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+            z-index: 20; 
+            background-color: transparent; 
+        }
+
+        .sidebar-nav-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: #f7f4fe; /* White background to match the theme */
+            color: #5b2333; /* Wine icons for contrast */
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .sidebar-nav-item:hover {
+            background-color: rgba(91, 35, 51, 0.2); /* Semi-transparent wine color on hover */
+            color: #5b2333;
+        }
+
+        /* Styles for the main content wrapper to prevent it from being hidden by the sidebar */
+        .main-content-wrapper {
+            margin-left: 100px; /* Offset the main content by the sidebar's width */
+        }
+        
+        /* Styles for the hero section to stack text on the image */
+        .hero-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* Aligned to the left */
+            min-height: 100vh;
+            background: #f7f4fe;
+            padding: 2rem;
+        }
+
+        .hero-image-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1; /* Place image in the background */
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-text-content {
+            position: relative;
+            z-index: 10; /* Place text in the foreground */
+            color: #5b2333; /* Wine color for hero text */
+            margin-left: 140px; /* Offset the text from the fixed sidebar and add more space */
+            text-align: left; /* Aligns text to the left */
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative; /* On mobile, the sidebar is a normal part of the flow */
+                flex-direction: row;
+                justify-content: space-around;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            .sidebar-nav-item {
+                margin-bottom: 0;
+            }
+            /* Remove the left margin on mobile for full-width content */
+            .main-content-wrapper {
+                margin-left: 0;
+            }
+            .hero-section {
+                min-height: 80vh; /* Adjust height for mobile view */
+                padding: 2rem;
+            }
+            /* Remove margin on mobile for full-width text */
+            .hero-text-content {
+                margin-left: 0;
+            }
+        }
+
+        /* --- 3D Carousel Styles --- */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Limit the width on larger screens */
+            height: 350px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-link {
+            position: absolute;
+            width: 70%; 
+            height: 100%;
+            left: 15%; 
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: transform 0.5s ease-in-out, opacity 0.3s ease-in-out;
+        }
+
+        .carousel-item {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #5b2333; /* Wine background for cards */
+            color: #f7f4fe;
+            border: 1px solid #4a1c28;
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            opacity: 0.8; /* Initial semi-transparent opacity */
+        }
+
+        .carousel-link:hover .carousel-item {
+            opacity: 1; /* Full opacity on hover */
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .carousel-item .project-info {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 1rem;
+            background: rgba(91, 35, 51, 0.8);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .carousel-link:hover .project-info {
+            opacity: 1;
+        }
+
+        /* Canvas for the animated cursor */
+        #cursor-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Allows clicks to pass through the canvas */
+            z-index: 9999;
+        }
+
+        /* Styles for resume section */
+        .resume-section .resume-column h3 {
+            border-bottom: 2px solid #5b2333;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about-text-container {
+            line-height: 2.2; /* Increased line-height for better spacing between lines of words */
+        }
+        /* --- Skills Section Scrolling Animation --- */
+        .skills-container {
+            overflow: hidden;
+            padding: 1rem 0;
+            width: 100%;
+        }
+        
+        /* Use a single animated wrapper that contains both the original and cloned content */
+        .skills-scroller {
+            display: flex;
+            gap: 2rem; /* Add a gap between the original and cloned skill lists */
+            width: max-content; /* Ensure it's wide enough for all content to be on one line */
+            animation: scroll-right-to-left 25s linear infinite;
+        }
+        
+        /* Define the animation for the skills */
+        @keyframes scroll-right-to-left {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .skills-content {
+            display: flex;
+            gap: 2rem;
+            flex-shrink: 0; /* Prevents the content blocks from shrinking */
+        }
+
+        .skill-item {
+            background-color: transparent;
+            color: #5b2333; /* Wine text color */
+            padding: 1rem 2rem;
+            border: 2px solid #5b2333; /* Wine border color */
+            border-radius: 9999px; /* A large value for a capsule shape */
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Horizontal Bar Chart Styles --- */
+        .skill-bar-container {
+            position: relative;
+            background-color: #e5e7eb; /* Light gray background for the bar track */
+            border-radius: 9999px; /* Rounded corners */
+            height: 1.5rem; /* Height of the bar */
+            overflow: hidden;
+        }
+
+        .skill-bar {
+            height: 100%;
+            background-color: #5b2333; /* Wine color for the bar fill */
+            border-radius: 9999px;
+            width: 0; /* Initial width for animation */
+            transition: width 1s ease-in-out;
+        }
+
+        /* --- Contact Form Styles --- */
+        .contact-form-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-form-container {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: #5b2333;
+        }
+
+        .contact-info-item i {
+            font-size: 2rem;
+            margin-right: 1.5rem;
+        }
+        
+        .contact-form-input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            background-color: #f7f4fe;
+            color: #5b2333;
+            outline: none;
+        }
+
+        .contact-form-input:focus {
+            border-color: #5b2333;
+        }
+
+        .contact-form-button {
+            width: 100%;
+            background-color: #5b2333;
+            color: #f7f4fe;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease-in-out;
+        }
+        
+        .contact-form-button:hover {
+            background-color: #4a1c28;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas for the animated smokey cursor -->
+    <canvas id="cursor-canvas"></canvas>
+
+    <!-- Vertical Sidebar Navigation -->
+    <aside class="sidebar">
+        <nav class="flex flex-col items-center">
+            <a href="alexis.html" class="sidebar-nav-item" title="Home">
+                <i class="fas fa-home text-2xl"></i>
+            </a>
+            <a href="#projects" class="sidebar-nav-item" title="Projects">
+                <i class="fas fa-code text-2xl"></i>
+            </a>
+        </nav>
+    </aside>
+        <!-- Projects Section (3D Carousel) -->
+        <section id="projects" class="py-24 max-w-5xl mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 tracking-wide">My Projects</h2>
+            <div class="carousel-container mt-24">
+                <div class="carousel">
+                    <!-- Project Card 1 -->
+                    <a href="project1.html" target="_blank" rel="noopener noreferrer" class="carousel-link">
+                        <div class="carousel-item">
+                            <img src="file:///C:/Users/User/resume-ni-co-main/assets/img/portfolio/web1.svg" alt="Project One Image">
+                            <div class="project-info">
+                                <h3 class="text-xl font-bold">ELI HRIS</h3>
+                                <p class="text-sm">Human Resource Information System</p>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Project Card 2 -->
+                    <a href="project2.html" target="_blank" rel="noopener noreferrer" class="carousel-link">
+                        <div class="carousel-item">
+                            <img src="c:\Users\User\Downloads\brgybb.jpg" alt="Project Two Image">
+                            <div class="project-info">
+                                <h3 class="text-xl font-bold">Bagbag</h3>
+                                <p class="text-sm">Web-based System</p>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Project Card 3 -->
+                    <a href="project3.html" target="_blank" rel="noopener noreferrer" class="carousel-link">
+                        <div class="carousel-item">
+                            <img src="c:\Users\User\Downloads\np.jpg" alt="Project Three Image">
+                            <div class="project-info">
+                                <h3 class="text-xl font-bold">City View</h3>
+                                <p class="text-sm">Newspaper Editor | Publisher | Indesign</p>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Project Card 4 -->
+                    <a href="project4.html" target="_blank" rel="noopener noreferrer" class="carousel-link">
+                        <div class="carousel-item">
+                            <img src="file:///C:/Users/User/resume-ni-co-main/assets/img/portfolio/hr.svg" alt="Project Four Image">
+                            <div class="project-info">
+                                <h3 class="text-xl font-bold">HR Inbox - CV Automation</h3>
+                                <p class="text-sm">HTML, CSS, Typescript, Bootstrap</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="project5.html" target="_blank" rel="noopener noreferrer" class="carousel-link">
+                        <div class="carousel-item">
+                            <img src="c:\Users\User\Downloads\tjp.jpg" alt="Project Four Image">
+                            <div class="project-info">
+                                <h3 class="text-xl font-bold">Tarlac Journal Publishing</h3>
+                                <p class="text-sm">Graphic Designer | Editor | Indesign</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript for the 3D carousel, cursor, and skills animation and chart functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* --- 3D Carousel Logic --- */
+            const carousel = document.querySelector('.carousel');
+            const items = document.querySelectorAll('.carousel-link');
+            const totalItems = items.length;
+            let currentAngle = 0;
+            const angleIncrement = 360 / totalItems;
+            let radius = 0;
+            let isDragging = false;
+            let startX = 0;
+            let currentX = 0;
+            let rotationVelocity = 0;
+            
+            const dampingFactor = 0.95;
+            const sensitivity = 0.5;
+
+            function calculateCarousel() {
+                if (items.length > 0) {
+                    const itemWidth = items[0].offsetWidth;
+                    // Add a spacing factor to increase the radius and create space between cards
+                    const spacingFactor = 1.3;
+                    radius = (itemWidth / (2 * Math.tan(Math.PI / totalItems))) * spacingFactor;
+                    
+                    items.forEach((item, index) => {
+                        const angle = index * angleIncrement;
+                        const transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+                        item.style.transform = transform;
+                    });
+                }
+
+                carousel.style.transform = `rotateY(${currentAngle}deg)`;
+            }
+
+            function rotateCarousel() {
+                carousel.style.transform = `rotateY(${currentAngle}deg)`;
+            }
+
+            function animate() {
+                if (!isDragging) {
+                    currentAngle += rotationVelocity;
+                    rotationVelocity *= dampingFactor;
+                    if (Math.abs(rotationVelocity) < 0.05) {
+                        rotationVelocity = 0;
+                    }
+                    rotateCarousel();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            carousel.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.pageX;
+                carousel.style.cursor = 'grabbing';
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    carousel.style.cursor = 'grab';
+                }
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                currentX = e.pageX;
+                const deltaX = currentX - startX;
+                rotationVelocity = deltaX * sensitivity;
+                currentAngle += rotationVelocity;
+                startX = currentX;
+                rotateCarousel();
+            });
+
+            carousel.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                startX = e.touches[0].pageX;
+            });
+
+            document.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            document.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                currentX = e.touches[0].pageX;
+                const deltaX = currentX - startX;
+                rotationVelocity = deltaX * sensitivity;
+                currentAngle += rotationVelocity;
+                startX = currentX;
+                rotateCarousel();
+            });
+
+            window.addEventListener('resize', calculateCarousel);
+            calculateCarousel();
+            animate();
+
+
+            /* --- Animated Smokey Cursor Logic --- */
+            const cursorCanvas = document.getElementById('cursor-canvas');
+            const cursorCtx = cursorCanvas.getContext('2d');
+            const particles = [];
+
+            function resizeCanvas() {
+                cursorCanvas.width = window.innerWidth;
+                cursorCanvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            
+            class Particle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 5 + 2;
+                    this.opacity = 1;
+                    this.life = 1;
+                    this.velocity = {
+                        x: (Math.random() - 0.5) * 1.5,
+                        y: Math.random() * -1 - 0.5
+                    };
+                }
+
+                update() {
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.opacity -= 0.02;
+                    this.life -= 0.02;
+                }
+
+                draw() {
+                    cursorCtx.fillStyle = `rgba(91, 35, 51, ${this.opacity})`;
+                    cursorCtx.beginPath();
+                    cursorCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    cursorCtx.fill();
+                }
+            }
+
+            function animateCursor() {
+                cursorCtx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
+                
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const particle = particles[i];
+                    particle.update();
+                    particle.draw();
+                    if (particle.life <= 0) {
+                        particles.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(animateCursor);
+            }
+
+            document.body.addEventListener('mousemove', (e) => {
+                for (let i = 0; i < 2; i++) {
+                    particles.push(new Particle(e.clientX, e.clientY));
+                }
+            });
+
+        
+            const skillBars = document.querySelectorAll('.skill-bar');
+            
+            const animateBars = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bar = entry.target;
+                        const width = bar.dataset.width;
+                        bar.style.width = width;
+                        
+                        // Get the percentage element by correctly traversing the DOM
+                        const percentageElement = bar.parentNode.previousElementSibling.querySelector('.skill-percentage');
+                        const targetPercentage = parseInt(percentageElement.dataset.percentage);
+                        
+                        let currentPercentage = 0;
+                        const interval = setInterval(() => {
+                            if (currentPercentage >= targetPercentage) {
+                                clearInterval(interval);
+                            } else {
+                                currentPercentage++;
+                                percentageElement.textContent = `${currentPercentage}%`;
+                            }
+                        }, 20);
+                        
+                        observer.unobserve(bar);
+                    }
+                });
+            };
+
+            const barObserver = new IntersectionObserver(animateBars, { threshold: 0.5 });
+            
+            skillBars.forEach(bar => {
+                barObserver.observe(bar);
+            });
+        });
+    </script>
+</body>
+</html>

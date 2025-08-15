@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Inbox - Project Details</title>
+    <link href="output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f7f4fe; /* White smoke */
+            color: #5b2333; /* Wine */
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Vertical Sidebar Styles --- */
+        .sidebar {
+            width: 100px;
+            position: fixed; /* Fixed position makes it accessible while scrolling */
+            top: 0;
+            left: 0;
+            height: 100vh; /* Fills the viewport height */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+            z-index: 20; /* Ensure sidebar is on top of everything else */
+            background-color: transparent; /* Explicitly set to transparent */
+        }
+
+        .sidebar-nav-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: #f7f4fe; /* White background to match the theme */
+            color: #5b2333; /* Wine icons for contrast */
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .sidebar-nav-item:hover {
+            background-color: rgba(91, 35, 51, 0.2); /* Semi-transparent wine color on hover */
+            color: #5b2333;
+        }
+
+        /* Styles for the main content wrapper to prevent it from being hidden by the sidebar */
+        .main-content-wrapper {
+            margin-left: 100px; /* Offset the main content by the sidebar's width */
+        }
+
+        /* Styles for the project details hero */
+        .project-details-hero {
+            position: relative;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: #f7f4fe;
+            padding: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative; /* On mobile, the sidebar is a normal part of the flow */
+                flex-direction: row;
+                justify-content: space-around;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            .sidebar-nav-item {
+                margin-bottom: 0;
+            }
+            /* Remove the left margin on mobile for full-width content */
+            .main-content-wrapper {
+                margin-left: 0;
+            }
+        }
+
+        /* Canvas for the animated cursor */
+        #cursor-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Allows clicks to pass through the canvas */
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="cursor-canvas"></canvas>
+    
+    <aside class="sidebar">
+        <nav class="flex flex-col items-center">
+            <a href="alexis.html" class="sidebar-nav-item" title="Home">
+                <i class="fas fa-home text-2xl"></i>
+            </a>
+            <a href="projects.html" class="sidebar-nav-item" title="Projects">
+                <i class="fas fa-code text-2xl"></i>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-content-wrapper">
+        <div class="max-w-7xl mx-auto p-8 lg:p-12">
+            <nav class="text-gray-500 mb-8">
+                <a href="alexis.html" class="hover:underline">Home</a> / <span class="font-semibold">Portfolio Details</span>
+            </nav>
+
+            <h1 class="text-4xl md:text-6xl font-bold mb-12">HR Inbox - CV Automation</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="p-4 bg-white rounded-lg shadow-xl">
+                    <img src="file:///C:/Users/User/resume-ni-co-main/assets/img/portfolio/hr.svg" alt="ELI HRIS Application" class="w-full rounded-md object-cover">
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-xl">
+                    <video controls class="w-full rounded-md">
+                        <source src="file:///C:/Users/User/resume-ni-co-main/assets/video/hr.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+            <div class="space-y-16">
+                <section id="project-overview" class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">Project Overview</h2>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        This system is a web-based HR Inbox - CV Automation tool designed to streamline the process of screening and evaluating candidate CVs received via email. It integrates with Google email accounts, fetches candidate emails, and leverages AI models to analyze and score CVs based on customizable job requirements and instructions.
+                    </p>
+                </section>
+    
+                <section id="key-technologies" class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">Key Technologies</h2>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">HTML5</span>
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">CSS3</span>
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">Bootstrap</span>
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">JavaScript</span>
+                        <span class="bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-full">AI API</span>
+                    </div>
+                </section>
+    
+                <section id="my-contributions" class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">How it works</h2>
+                    <ul class="list-disc list-inside text-lg text-gray-700 leading-relaxed space-y-2">
+                        <li>Inbox Integration: Connects to a Google email inbox using OAuth credentials. Fetches emails and displays them in a paginated table.</li>
+                        <li>Customizable Screening: HR users can specify Job Titles, Prompt for Requirements, and Instructions to tailor the AI's evaluation criteria.</li>
+                        <li>Email Selection & Processing: Users select emails from the inbox table and process them with a single click.</li>
+                        <li>AI-Powered Analysis: The backend uses a chosen AI provider (OpenAI, Gemini, or DeepSeek) to parse candidate information, generate a summary, and score each candidate.</li>
+                        <li>Results Display: Results are shown in a table with color-coded scores for quick assessment.</li>
+                        <li>Settings & Configuration: Users can configure Google API credentials, AI provider, model, and API keys.</li>
+                    </ul>
+                </section>
+
+                <section id="my-contributions" class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">Problems Solved</h2>
+                    <ul class="list-disc list-inside text-lg text-gray-700 leading-relaxed space-y-2">
+                        <li>Manual CV Screening is Time-Consuming: Automates the repetitive and subjective task of reading and evaluating CVs.</li>
+                        <li>Inconsistent Evaluation: Reduces human bias and fatigue, leading to more consistent candidate assessments.</li>
+                        <li>Scalability Issues: Handles a growing number of applicants efficiently.</li>
+                    </ul>
+                </section>
+    
+                <section id="sample-features" class="p-8">
+                    <h2 class="text-3xl font-bold border-b-2 border-5b2333 pb-4 mb-6">Solution Provided</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <p class="text-gray-700">This system transforms the traditional HR CV screening process by integrating email automation and AI-powered analysis. It reduces manual workload, increases consistency, and helps HR teams quickly identify the best candidates for any role.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* --- Animated Smokey Cursor Logic --- */
+            const cursorCanvas = document.getElementById('cursor-canvas');
+            const cursorCtx = cursorCanvas.getContext('2d');
+            const particles = [];
+
+            function resizeCanvas() {
+                cursorCanvas.width = window.innerWidth;
+                cursorCanvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            
+            class Particle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = Math.random() * 5 + 2;
+                    this.opacity = 1;
+                    this.life = 1;
+                    this.velocity = {
+                        x: (Math.random() - 0.5) * 1.5,
+                        y: Math.random() * -1 - 0.5
+                    };
+                }
+
+                update() {
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.opacity -= 0.02;
+                    this.life -= 0.02;
+                }
+
+                draw() {
+                    cursorCtx.fillStyle = `rgba(91, 35, 51, ${this.opacity})`;
+                    cursorCtx.beginPath();
+                    cursorCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    cursorCtx.fill();
+                }
+            }
+
+            function animateCursor() {
+                cursorCtx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
+                
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const particle = particles[i];
+                    particle.update();
+                    particle.draw();
+                    if (particle.life <= 0) {
+                        particles.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(animateCursor);
+            }
+
+            document.body.addEventListener('mousemove', (e) => {
+                for (let i = 0; i < 2; i++) {
+                    particles.push(new Particle(e.clientX, e.clientY));
+                }
+            });
+
+            animateCursor();
+        });
+    </script>
+</body>
+</html>
